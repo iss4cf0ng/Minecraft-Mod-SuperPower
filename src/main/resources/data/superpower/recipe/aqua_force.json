@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "DCD",
+    "HHH"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "minecraft:heart_of_the_sea",
+    "C": "minecraft:conduit",
+    "H": "minecraft:heavy_core"
+  },
+  "result": {
+    "id": "superpower:aqua_force",
+    "count": 1
+  }
+}

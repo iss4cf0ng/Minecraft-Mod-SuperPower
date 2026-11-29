@@ -24,12 +24,13 @@ public class EdenShardItem extends Item {
     private static final int COOLDOWN_TICKS = 12; // 0.6 sec
     private static final float ARROW_SPEED = 3.2f;
     private static final float SPREAD_INACCURACY = 14.0f;
+    private static final float KNOCKBACK_POWER = 0.2f;
 
     private static final SuperArrowConfig EDEN_SHARD_ARROW_CONFIG = SuperArrowConfig.builder()
             .damage(30.0f)
             .discardOnHitBlock(true)
             .bypassDamageCooldown(true)
-            .knockback(0.0)
+            .knockback(KNOCKBACK_POWER)
             .effects(() -> List.of(
                     new MobEffectInstance(MobEffects.SLOWNESS, 100, 1),
                     new MobEffectInstance(MobEffects.BLINDNESS, 100, 0)

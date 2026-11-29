@@ -1,10 +1,12 @@
 package com.superpower.entity;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -97,7 +99,11 @@ public class SuperArrow extends Arrow {
                 livingTarget.hurtTime = 0;
             }
 
-            livingTarget.hurtServer(serverLevel, this.damageSources().arrow(this, owner), this.config.damage());
+            DamageSource damageSource = owner instanceof Player player
+                    ? serverLevel.damageSources().playerAttack(player)
+                    : this.damageSources().arrow(this, owner);
+
+            livingTarget.hurtServer(serverLevel, damageSource, this.config.damage());
 
             if (this.config.bypassDamageCooldown()) {
                 livingTarget.invulnerableTime = 0;

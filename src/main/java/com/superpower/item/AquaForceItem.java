@@ -5,10 +5,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion;
@@ -94,13 +96,13 @@ public class AquaForceItem extends Item {
                         0.02
                 );
             } else {
-                detonateWaterBomb(bomb);
+                detonateWaterBomb(server, bomb);
                 it.remove();
             }
         }
     }
 
-    private static void detonateWaterBomb(TrackedWaterBomb bomb) {
+    private static void detonateWaterBomb(MinecraftServer server, TrackedWaterBomb bomb) {
         ServerLevel level = bomb.level;
         Vec3 center = bomb.lastPos;
         BlockPos soundPos = BlockPos.containing(center.x, center.y, center.z);
@@ -111,6 +113,11 @@ public class AquaForceItem extends Item {
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.x, center.y + 0.5, center.z, 3, 1.2, 0.5, 1.2, 0.0);
         level.sendParticles(ParticleTypes.SPLASH, center.x, center.y + 1.0, center.z, 80, 2.5, 1.5, 2.5, 0.3);
         level.sendParticles(ParticleTypes.NAUTILUS, center.x, center.y + 1.0, center.z, 50, 2.0, 1.5, 2.0, 0.2);
+
+        ServerPlayer caster = server.getPlayerList().getPlayer(bomb.casterId);
+        DamageSource vortexDamageSource = caster != null
+                ? level.damageSources().playerAttack(caster)
+                : level.damageSources().magic();
 
         AABB vortexBox = new AABB(
                 center.x - PULL_RADIUS, center.y - 6.0, center.z - PULL_RADIUS,
@@ -128,7 +135,7 @@ public class AquaForceItem extends Item {
             }
 
             if (!victim.getUUID().equals(bomb.casterId)) {
-                victim.hurtServer(level, level.damageSources().magic(), VORTEX_DAMAGE);
+                victim.hurtServer(level, vortexDamageSource, VORTEX_DAMAGE);
             } else {
                 victim.fallDistance = 0.0F;
             }

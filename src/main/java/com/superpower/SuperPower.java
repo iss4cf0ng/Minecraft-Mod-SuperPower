@@ -3,7 +3,10 @@ package com.superpower;
 import com.superpower.entity.SuperArrow;
 import com.superpower.item.*;
 import com.superpower.network.Griefer;
+import com.superpower.network.LeftClickSwordWavePayload;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -13,6 +16,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTab;
@@ -89,6 +95,43 @@ public class SuperPower implements ModInitializer {
 			new AquaForceItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, AQUA_FORCE_ID)))
 	);
 
+	public static final Identifier CURSE_ROAR_ID = Identifier.fromNamespaceAndPath(MOD_ID, "curse_roar");
+	public static final Item CURSE_ROAR = Registry.register(
+			BuiltInRegistries.ITEM,
+			CURSE_ROAR_ID,
+			new CurseRoarItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, CURSE_ROAR_ID)))
+	);
+
+	public static final Identifier LASER_BEAM_ID = Identifier.fromNamespaceAndPath(MOD_ID, "laser_beam");
+	public static final Item LASER_BEAM = Registry.register(
+			BuiltInRegistries.ITEM,
+			LASER_BEAM_ID,
+			new LaserBeamItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, LASER_BEAM_ID)))
+	);
+
+	public static final Identifier SWORD_WAVE_ID = Identifier.fromNamespaceAndPath(MOD_ID, "sword_wave");
+	public static final Item SWORD_WAVE = Registry.register(
+			BuiltInRegistries.ITEM,
+			SWORD_WAVE_ID,
+			new SwordWaveItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, SWORD_WAVE_ID)))
+	);
+
+	public static final Identifier MALEVOLENT_SHRINE_ID =
+			Identifier.fromNamespaceAndPath(MOD_ID, "malevolent_shrine");
+	public static final Item MALEVOLENT_SHRINE = Registry.register(
+			BuiltInRegistries.ITEM,
+			MALEVOLENT_SHRINE_ID,
+			new MalevolentShrineItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, MALEVOLENT_SHRINE_ID)))
+	);
+
+	public static final Identifier FLAMETHROWER_ID =
+			Identifier.fromNamespaceAndPath(MOD_ID, "flamethrower");
+	public static final Item FLAMETHROWER = Registry.register(
+			BuiltInRegistries.ITEM,
+			FLAMETHROWER_ID,
+			new FlamethrowerItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, FLAMETHROWER_ID)))
+	);
+
 	// Creative mode tag page
 
 	public static final Identifier SUPERPOWER_TAB_ID = Identifier.fromNamespaceAndPath(MOD_ID, "superpower_tab");
@@ -106,10 +149,25 @@ public class SuperPower implements ModInitializer {
 						entries.accept(PERCENTAGE_BLADE);
 						entries.accept(ICE_GRIMOIRE);
 						entries.accept(CURSE_KILL);
+						entries.accept(CURSE_ROAR);
 						entries.accept(AQUA_FORCE);
+						entries.accept(LASER_BEAM);
+						entries.accept(SWORD_WAVE);
+						entries.accept(MALEVOLENT_SHRINE);
+						entries.accept(FLAMETHROWER);
 					})
 					.build()
 	);
+
+	public static void tryTriggerLeftClickWave(ServerPlayer player) {
+		ItemStack stack = player.getMainHandItem();
+		if (!stack.is(SWORD_WAVE) || player.getCooldowns().isOnCooldown(stack)) {
+			return;
+		}
+		player.getCooldowns().addCooldown(stack, 10);
+		player.swing(InteractionHand.MAIN_HAND);
+		SwordWaveItem.triggerWave(player, SwordWaveItem.WavePattern.HORIZONTAL);
+	}
 
 	@Override
 	public void onInitialize() {
@@ -125,6 +183,33 @@ public class SuperPower implements ModInitializer {
 					destroyerWand.castMegaFireball(player);
 				}
 			});
+		});
+
+		PayloadTypeRegistry.playC2S().register(LeftClickSwordWavePayload.TYPE, LeftClickSwordWavePayload.STREAM_CODEC);
+
+		ServerPlayNetworking.registerGlobalReceiver(LeftClickSwordWavePayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			context.server().execute(() -> tryTriggerLeftClickWave(player));
+		});
+
+		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
+			if (player.getItemInHand(hand).is(SWORD_WAVE)) {
+				if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+					tryTriggerLeftClickWave(serverPlayer);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			return InteractionResult.PASS;
+		});
+
+		AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+			if (player.getItemInHand(hand).is(SWORD_WAVE)) {
+				if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+					tryTriggerLeftClickWave(serverPlayer);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			return InteractionResult.PASS;
 		});
 	}
 }

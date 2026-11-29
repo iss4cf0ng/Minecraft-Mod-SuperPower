@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "DSD",
+    " R "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "minecraft:netherite_sword",
+    "R": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "superpower:sword_wave",
+    "count": 1
+  }
+}
