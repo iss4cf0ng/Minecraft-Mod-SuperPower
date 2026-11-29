@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HPH",
+    "WSW",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "W": "minecraft:wither_skeleton_skull",
+    "H": "minecraft:heavy_core",
+    "P": "superpower:percentage_blade",
+    "S": "superpower:sword_wave"
+  },
+  "result": {
+    "id": "superpower:malevolent_shrine",
+    "count": 1
+  }
+}
