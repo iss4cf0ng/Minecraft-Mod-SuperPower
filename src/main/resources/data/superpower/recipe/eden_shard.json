@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NSN",
+    "SGS",
+    "NSN"
+  ],
+  "key": {
+    "G": "minecraft:enchanted_golden_apple",
+    "S": "minecraft:nether_star",
+    "N": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "superpower:eden_shard",
+    "count": 1
+  }
+}

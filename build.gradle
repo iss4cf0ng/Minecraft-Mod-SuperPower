@@ -17,6 +17,13 @@ loom {
 	runs {
 		client {
 			runDir = "run/client"
+			programArgs "--username", "Player1"
+		}
+		client2 {
+			inherit client
+			name = "Minecraft Client 2"
+			runDir = "run/client2"
+			programArgs "--username", "Player2"
 		}
 		server {
 			runDir = "run/server"

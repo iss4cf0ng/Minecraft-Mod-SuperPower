@@ -1,14 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " D ",
+    " B ",
     "DSD",
-    " R "
+    " B "
   ],
   "key": {
-    "D": "minecraft:diamond",
-    "S": "minecraft:netherite_sword",
-    "R": "minecraft:blaze_rod"
+    "B": "minecraft:breeze_rod",
+    "D": "minecraft:dragon_breath",
+    "S": "minecraft:netherite_sword"
   },
   "result": {
     "id": "superpower:sword_wave",
