@@ -18,10 +18,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.Map;
@@ -43,7 +43,7 @@ public class MalevolentShrineItem extends Item {
     private static final int SLOWNESS_DURATION_TICKS = 30;
     private static final int SLOWNESS_AMPLIFIER = 1;
 
-    private static final int MAX_BLOCKS_FLATTENED_PER_TICK = 360;
+    private static final int MAX_BLOCKS_FLATTENED_PER_TICK = 6000;
 
     private static final DustParticleOptions CRIMSON_SLASH_DUST = new DustParticleOptions(0xC81D25, 1.6F);
     private static final DustParticleOptions DARK_EDGE_DUST = new DustParticleOptions(0x2B090C, 1.4F);
@@ -122,7 +122,7 @@ public class MalevolentShrineItem extends Item {
 
         Vec3 center = player.position();
 
-        flattenBlocksInDomain(serverLevel, player, center);
+        flattenBlocksInDomain(serverLevel, center);
 
         if (elapsedTicks % SLASH_INTERVAL_TICKS != 0) {
             return;
@@ -262,21 +262,21 @@ public class MalevolentShrineItem extends Item {
         }
     }
 
-    private static void flattenBlocksInDomain(ServerLevel level, Player player, Vec3 center) {
-        int radiusCeil = (int) Math.ceil(DOMAIN_RADIUS);
+    private static void flattenBlocksInDomain(ServerLevel level, Vec3 center) {
+        int radius = (int) Math.floor(DOMAIN_RADIUS);
         int minY = (int) Math.floor(center.y) + 1;
         int maxY = (int) Math.floor(center.y + DOMAIN_HEIGHT_UP);
         int centerX = (int) Math.floor(center.x);
         int centerZ = (int) Math.floor(center.z);
 
         double maxRadiusSq = DOMAIN_RADIUS * DOMAIN_RADIUS;
-        int brokenCount = 0;
+        int clearedCount = 0;
 
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
         for (int y = maxY; y >= minY; y--) {
-            for (int dx = -radiusCeil; dx <= radiusCeil; dx++) {
-                for (int dz = -radiusCeil; dz <= radiusCeil; dz++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
                     if ((dx * dx + dz * dz) > maxRadiusSq) {
                         continue;
                     }
@@ -295,10 +295,10 @@ public class MalevolentShrineItem extends Item {
                         continue;
                     }
 
-                    level.destroyBlock(cursor.immutable(), false, player);
-                    brokenCount++;
+                    level.setBlock(cursor.immutable(), Blocks.AIR.defaultBlockState(), 3);
+                    clearedCount++;
 
-                    if (brokenCount >= MAX_BLOCKS_FLATTENED_PER_TICK) {
+                    if (clearedCount >= MAX_BLOCKS_FLATTENED_PER_TICK) {
                         return;
                     }
                 }

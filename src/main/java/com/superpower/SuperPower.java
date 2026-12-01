@@ -116,20 +116,25 @@ public class SuperPower implements ModInitializer {
 			new SwordWaveItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, SWORD_WAVE_ID)))
 	);
 
-	public static final Identifier MALEVOLENT_SHRINE_ID =
-			Identifier.fromNamespaceAndPath(MOD_ID, "malevolent_shrine");
+	public static final Identifier MALEVOLENT_SHRINE_ID = Identifier.fromNamespaceAndPath(MOD_ID, "malevolent_shrine");
 	public static final Item MALEVOLENT_SHRINE = Registry.register(
 			BuiltInRegistries.ITEM,
 			MALEVOLENT_SHRINE_ID,
 			new MalevolentShrineItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, MALEVOLENT_SHRINE_ID)))
 	);
 
-	public static final Identifier FLAMETHROWER_ID =
-			Identifier.fromNamespaceAndPath(MOD_ID, "flamethrower");
+	public static final Identifier FLAMETHROWER_ID = Identifier.fromNamespaceAndPath(MOD_ID, "flamethrower");
 	public static final Item FLAMETHROWER = Registry.register(
 			BuiltInRegistries.ITEM,
 			FLAMETHROWER_ID,
 			new FlamethrowerItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, FLAMETHROWER_ID)))
+	);
+
+	public static final Identifier HELL_WAND_ID = Identifier.fromNamespaceAndPath(MOD_ID, "hell_wand");
+	public static final Item HELL_WAND = Registry.register(
+			BuiltInRegistries.ITEM,
+			HELL_WAND_ID,
+			new HellWandItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, HELL_WAND_ID)))
 	);
 
 	// Creative mode tag page
