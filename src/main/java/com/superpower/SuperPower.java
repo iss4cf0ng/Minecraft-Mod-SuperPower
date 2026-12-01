@@ -4,6 +4,7 @@ import com.superpower.entity.SuperArrow;
 import com.superpower.item.*;
 import com.superpower.network.Griefer;
 import com.superpower.network.LeftClickSwordWavePayload;
+import com.superpower.network.LeftClickWitherStarPayload;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -16,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -28,11 +30,11 @@ import net.minecraft.world.item.ItemStack;
 public class SuperPower implements ModInitializer {
 	public static final String MOD_ID = "superpower";
 
-	public static final Identifier BLAZE_WAND_ID = Identifier.fromNamespaceAndPath(MOD_ID, "blaze_wand");
-	public static final Item BLAZE_WAND = Registry.register(
+	public static final Identifier GRIEFER_WAND_ID = Identifier.fromNamespaceAndPath(MOD_ID, "griefer_wand");
+	public static final Item GRIEFER_WAND = Registry.register(
 			BuiltInRegistries.ITEM,
-			BLAZE_WAND_ID,
-			new BlazeWandItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, BLAZE_WAND_ID)))
+			GRIEFER_WAND_ID,
+			new BlazeWandItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, GRIEFER_WAND_ID)))
 	);
 
 	public static final Identifier EDEN_SHARD_ID = Identifier.fromNamespaceAndPath(MOD_ID, "eden_shard");
@@ -137,6 +139,13 @@ public class SuperPower implements ModInitializer {
 			new HellWandItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, HELL_WAND_ID)))
 	);
 
+	public static final Identifier WITHER_STAR_ID = Identifier.fromNamespaceAndPath(MOD_ID, "wither_star");
+	public static final Item WITHER_STAR = Registry.register(
+			BuiltInRegistries.ITEM,
+			WITHER_STAR_ID,
+			new WitherStarItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, WITHER_STAR_ID)))
+	);
+
 	// Creative mode tag page
 
 	public static final Identifier SUPERPOWER_TAB_ID = Identifier.fromNamespaceAndPath(MOD_ID, "superpower_tab");
@@ -145,9 +154,9 @@ public class SuperPower implements ModInitializer {
 			SUPERPOWER_TAB_ID,
 			FabricItemGroup.builder()
 					.title(Component.translatable("itemGroup.superpower.main"))
-					.icon(() -> new ItemStack(BLAZE_WAND))
+					.icon(() -> new ItemStack(GRIEFER_WAND))
 					.displayItems((displayContext, entries) -> {
-						entries.accept(BLAZE_WAND);
+						entries.accept(GRIEFER_WAND);
 						entries.accept(DESTROYER_WAND);
 						entries.accept(LIGHTNING_WAND);
 						entries.accept(EDEN_SHARD);
@@ -161,6 +170,7 @@ public class SuperPower implements ModInitializer {
 						entries.accept(MALEVOLENT_SHRINE);
 						entries.accept(FLAMETHROWER);
 						entries.accept(HELL_WAND);
+						entries.accept(WITHER_STAR);
 					})
 					.build()
 	);
@@ -196,6 +206,27 @@ public class SuperPower implements ModInitializer {
 		ServerPlayNetworking.registerGlobalReceiver(LeftClickSwordWavePayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();
 			context.server().execute(() -> tryTriggerLeftClickWave(player));
+		});
+
+		PayloadTypeRegistry.playC2S().register(
+				LeftClickWitherStarPayload.TYPE,
+				LeftClickWitherStarPayload.STREAM_CODEC
+		);
+
+		ServerPlayNetworking.registerGlobalReceiver(LeftClickWitherStarPayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			ServerLevel level = player.level();
+
+			context.server().execute(() -> {
+				ItemStack mainHand = player.getMainHandItem();
+				if (!mainHand.is(WITHER_STAR) || player.getCooldowns().isOnCooldown(mainHand)) {
+					return;
+				}
+
+				WitherStarItem.shootWitherSkull(level, player, true);
+				player.swing(InteractionHand.MAIN_HAND);
+				player.getCooldowns().addCooldown(mainHand, 10);
+			});
 		});
 
 		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {

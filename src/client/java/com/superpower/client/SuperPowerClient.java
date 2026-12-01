@@ -5,6 +5,7 @@ import com.superpower.item.BlazeWandItem;
 import com.superpower.item.DestroyerWandItem;
 import com.superpower.network.Griefer;
 import com.superpower.network.LeftClickSwordWavePayload;
+import com.superpower.network.LeftClickWitherStarPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -31,6 +32,8 @@ public class SuperPowerClient implements ClientModInitializer {
 					ClientPlayNetworking.send(new Griefer());
 				} else if (mainHand.is(SuperPower.SWORD_WAVE) && !client.player.getCooldowns().isOnCooldown(mainHand)) {
 					ClientPlayNetworking.send(new LeftClickSwordWavePayload());
+				} else if (mainHand.is(SuperPower.WITHER_STAR) && !client.player.getCooldowns().isOnCooldown(mainHand)) {
+					ClientPlayNetworking.send(new LeftClickWitherStarPayload());
 				}
 			}
 			wasAttackDown = attackDown;
