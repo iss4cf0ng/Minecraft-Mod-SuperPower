@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OWO",
+    "WSW",
+    "OWO"
+  ],
+  "key": {
+    "S": "minecraft:nether_star",
+    "W": "minecraft:wither_skeleton_skull",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "superpower:wither_star",
+    "count": 1
+  }
+}
