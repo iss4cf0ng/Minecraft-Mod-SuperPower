@@ -160,6 +160,7 @@ public class SuperPower implements ModInitializer {
 						entries.accept(SWORD_WAVE);
 						entries.accept(MALEVOLENT_SHRINE);
 						entries.accept(FLAMETHROWER);
+						entries.accept(HELL_WAND);
 					})
 					.build()
 	);
