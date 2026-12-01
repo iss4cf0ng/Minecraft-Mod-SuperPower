@@ -37,7 +37,7 @@ public class HellWandItem extends Item {
 
     private static final float BASE_DAMAGE = 1.0F;
     private static final float DAMAGE_RAMP_PER_HIT = 0.65F;
-    private static final float MAX_HP_PERCENT_CAP = 0.20F;
+    private static final float MAX_HP_PERCENT_CAP = 0.50F;
 
     private static final DustParticleOptions HELLFIRE_DUST = new DustParticleOptions(0xff3b00, 1.45F);
     private static final DustParticleOptions EMBER_CORE_DUST = new DustParticleOptions(0x8a0b00, 1.1F);
