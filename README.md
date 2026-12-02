@@ -138,7 +138,7 @@ Right-click to shoot 20 arrows. Each arrow deals 30 damage, high knockback, and 
 Left-click to shoot a dangerous (blue) Wither Skull; Right-click to shoot a regular Wither Skull.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/wither_star.png" width="700"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/wither_star.png" width="400"/>
 </p>
 
 ### Ice Grimoire
