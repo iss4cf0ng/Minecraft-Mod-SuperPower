@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "DND",
+    " D "
+  ],
+  "key": {
+    "N": "minecraft:netherite_axe",
+    "D": "minecraft:diamond_axe"
+  },
+  "result": {
+    "id": "superpower:vein_axe",
+    "count": 1
+  }
+}

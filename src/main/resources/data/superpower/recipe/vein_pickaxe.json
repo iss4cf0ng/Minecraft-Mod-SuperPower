@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "DND",
+    " D "
+  ],
+  "key": {
+    "N": "minecraft:netherite_pickaxe",
+    "D": "minecraft:diamond_pickaxe"
+  },
+  "result": {
+    "id": "superpower:vein_pickaxe",
+    "count": 1
+  }
+}

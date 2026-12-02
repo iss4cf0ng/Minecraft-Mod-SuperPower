@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "DND",
+    " D "
+  ],
+  "key": {
+    "N": "minecraft:netherite_shovel",
+    "D": "minecraft:netherite_shovel"
+  },
+  "result": {
+    "id": "superpower:vein_shovel",
+    "count": 1
+  }
+}
