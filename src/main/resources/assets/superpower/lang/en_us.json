@@ -1,5 +1,9 @@
 {
-  "item.superpower.blaze_wand": "Griefer Wand",
+  "item.superpower.vein_pickaxe": "Vein Pickaxe",
+  "item.superpower.vein_axe": "Vein Axe",
+  "item.superpower.vein_shovel": "Vein Shovel",
+  "item.superpower.armor_pierce_sword": "Armor Pierce Sword",
+  "item.superpower.griefer_wand": "Griefer Wand",
   "item.superpower.destroyer_wand": "Destroyer Wand",
   "item.superpower.lightning_wand": "Lightning Wand",
   "item.superpower.eden_shard": "Eden Shard",
@@ -14,5 +18,6 @@
   "item.superpower.flamethrower": "Flamethrower",
   "item.superpower.hell_wand": "Hell Wand",
   "item.superpower.wither_star": "Wither Star",
+  "item.superpower.world_scalpel": "World Scalpel",
   "itemGroup.superpower.main": "SuperPower"
 }

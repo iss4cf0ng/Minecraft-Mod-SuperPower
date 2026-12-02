@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KBK",
+    "BCB",
+    "KBK"
+  ],
+  "key": {
+    "B": "minecraft:bedrock",
+    "C": "minecraft:command_block",
+    "K": "minecraft:barrier"
+  },
+  "result": {
+    "id": "superpower:world_scalpel",
+    "count": 1
+  }
+}

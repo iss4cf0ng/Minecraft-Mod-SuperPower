@@ -26,6 +26,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
 
 public class SuperPower implements ModInitializer {
 	public static final String MOD_ID = "superpower";
@@ -146,6 +147,66 @@ public class SuperPower implements ModInitializer {
 			new WitherStarItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, WITHER_STAR_ID)))
 	);
 
+	public static final Identifier ARMOR_PIERCE_SWORD_ID = Identifier.fromNamespaceAndPath(MOD_ID, "armor_pierce_sword");
+	public static final Item ARMOR_PIERCE_SWORD = Registry.register(
+			BuiltInRegistries.ITEM,
+			ARMOR_PIERCE_SWORD_ID,
+			new ArmorPiercingSwordItem(
+				ToolMaterial.NETHERITE,
+				0.0F,
+				-2.4F,
+				10.0F,
+				new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ARMOR_PIERCE_SWORD_ID))
+			)
+	);
+
+	public static final Identifier VEIN_PICKAXE_ID =
+			Identifier.fromNamespaceAndPath(MOD_ID, "vein_pickaxe");
+	public static final Item VEIN_PICKAXE = Registry.register(
+			BuiltInRegistries.ITEM,
+			VEIN_PICKAXE_ID,
+			new VeinPickaxeItem(
+					ToolMaterial.NETHERITE,
+					1.0F,
+					-2.8F,
+					new Item.Properties().setId(ResourceKey.create(Registries.ITEM, VEIN_PICKAXE_ID))
+			)
+	);
+
+	public static final Identifier VEIN_SHOVEL_ID =
+			Identifier.fromNamespaceAndPath(MOD_ID, "vein_shovel");
+	public static final Item VEIN_SHOVEL = Registry.register(
+			BuiltInRegistries.ITEM,
+			VEIN_SHOVEL_ID,
+			new VeinShovelItem(
+					ToolMaterial.NETHERITE,
+					1.5F,
+					-3.0F,
+					new Item.Properties().setId(ResourceKey.create(Registries.ITEM, VEIN_SHOVEL_ID))
+			)
+	);
+
+	public static final Identifier VEIN_AXE_ID =
+			Identifier.fromNamespaceAndPath(MOD_ID, "vein_axe");
+	public static final Item VEIN_AXE = Registry.register(
+			BuiltInRegistries.ITEM,
+			VEIN_AXE_ID,
+			new VeinAxeItem(
+					ToolMaterial.NETHERITE,
+					5.0F,
+					-3.0F,
+					new Item.Properties().setId(ResourceKey.create(Registries.ITEM, VEIN_AXE_ID))
+			)
+	);
+
+	public static final Identifier WORLD_SCALPEL_ID =
+			Identifier.fromNamespaceAndPath(MOD_ID, "world_scalpel");
+	public static final Item WORLD_SCALPEL = Registry.register(
+			BuiltInRegistries.ITEM,
+			WORLD_SCALPEL_ID,
+			new WorldScalpelItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, WORLD_SCALPEL_ID)))
+	);
+
 	// Creative mode tag page
 
 	public static final Identifier SUPERPOWER_TAB_ID = Identifier.fromNamespaceAndPath(MOD_ID, "superpower_tab");
@@ -156,6 +217,10 @@ public class SuperPower implements ModInitializer {
 					.title(Component.translatable("itemGroup.superpower.main"))
 					.icon(() -> new ItemStack(GRIEFER_WAND))
 					.displayItems((displayContext, entries) -> {
+						entries.accept(VEIN_PICKAXE);
+						entries.accept(VEIN_AXE);
+						entries.accept(VEIN_SHOVEL);
+						entries.accept(ARMOR_PIERCE_SWORD);
 						entries.accept(GRIEFER_WAND);
 						entries.accept(DESTROYER_WAND);
 						entries.accept(LIGHTNING_WAND);
@@ -171,6 +236,7 @@ public class SuperPower implements ModInitializer {
 						entries.accept(FLAMETHROWER);
 						entries.accept(HELL_WAND);
 						entries.accept(WITHER_STAR);
+						entries.accept(WORLD_SCALPEL);
 					})
 					.build()
 	);
