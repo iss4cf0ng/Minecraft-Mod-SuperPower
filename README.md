@@ -23,28 +23,28 @@ I initially started this project out of personal interest, and decided to see it
 Destroys blocks in a 3x3x3 area.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/vein_pickaxe.png" width="500"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/vein_pickaxe.png" width="400"/>
 </p>
 
 ### Vein Axe
 Destroys blocks in a 3x3x3 area.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/vein_axe.png" width="500"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/vein_axe.png" width="400"/>
 </p>
 
 ### Vein Shovel
 Destroys blocks in a 3x3x3 area.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/vein_shovel.png" width="500"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/vein_shovel.png" width="400"/>
 </p>
 
 ### World Scalpel
 Destroys any block within reach even in Survival Mode—including Bedrock, Command Blocks, and Barriers.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/world_scalpel_recipe.png" width="500"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/world_scalpel_recipe.png" width="400"/>
 </p>
 
 <p align="center">
@@ -66,7 +66,7 @@ Bypasses armor completely, dealing 10 true damage.
 Deals damage equal to 20% of the target's maximum health on every hit.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/percentage_blade_recipe.png" width="500"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/percentage_blade_recipe.png" width="400"/>
 </p>
 
 <p align="center">
@@ -80,7 +80,7 @@ Releases a sword wave dealing 16 damage.
 * **Shift + Click:** Releases a stronger wave that destroys blocks.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/sword_wave_recipe.png" width="500"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/sword_wave_recipe.png" width="400"/>
 </p>
 
 <p align="center">
@@ -123,7 +123,7 @@ Deals base damage plus `1 + X%` of the target's max health, where `X` gradually 
 Right-click to shoot 20 arrows. Each arrow deals 30 damage, high knockback, and applies Blindness and Slowness for 5 seconds.
 
 <p align="center">
-    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/eden_shard_recipe.png" width="500"/>
+    <img src="https://iss4cf0ng.github.io/Game/Minecraft/Mod/SuperPower/eden_shard_recipe.png" width="400"/>
 </p>
 
 <p align="center">
